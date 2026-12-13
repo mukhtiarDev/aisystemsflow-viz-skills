@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIF Animation LinkedIn / YT / Insta Flow Maker — @aisystemsflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-studio: #ffffff;
+      --bg-board: #ffffff;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-mid: #bfdbfe;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-mid: #bbf7d0;
+      --yellow: #eab308;
+      --yellow-ink: #a16207;
+      --yellow-soft: #fefce8;
+      --yellow-mid: #fef08a;
+      --ink: #0f294a;
+      --muted: #526681;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-studio);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .studio-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+
+
+    /* Viewport wrapper that scales 1080x1350 cleanly */
+    .stage-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Exact 4:5 Portrait Artboard (1080 x 1350) */
+    .artboard {
+      width: 1080px;
+      height: 1350px;
+      background: var(--bg-board);
+      position: relative;
+      transform-origin: center center;
+      box-shadow: none;
+      border-radius: 0px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 46px 26px;
+      flex-shrink: 0;
+    }
+
+
+
+    /* Top Header: Left (@aisystemsflow) | Center (Applied AI) | Right (Mukhtiar Ahmed) */
+    .board-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .topbar-left {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+
+.topbar-center {
+      justify-self: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 2px solid var(--green-mid);
+      padding: 6px 20px;
+      border-radius: 999px;
+    }
+
+    .topbar-right {
+      justify-self: end;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--yellow-ink);
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow-mid);
+      padding: 6px 16px;
+      border-radius: 10px;
+    }
+
+    /* Hero Title */
+    .board-hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .board-title {
+      font-size: 33px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .board-title .c-blue { color: var(--blue); }
+    .board-title .c-green { color: var(--green); }
+    .board-title .c-yellow { color: var(--yellow-ink); }
+
+    .board-subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* 4 Stacked Data Flow Cards */
+    .flows-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flow-card {
+      flex: 1;
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .flow-card[data-theme="blue"] { border-color: var(--blue-mid); }
+    .flow-card[data-theme="green"] { border-color: var(--green-mid); }
+    .flow-card[data-theme="yellow"] { border-color: var(--yellow-mid); }
+    .flow-card[data-theme="tri"] { border-color: #cbd5e1; }
+
+    .flow-card.dimmed {
+      opacity: 0.38;
+      transform: scale(0.985);
+    }
+
+    .flow-card.spotlight {
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.12);
+      transform: scale(1.012);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .num-blue { background: var(--blue); color: #ffffff; }
+    .num-green { background: var(--green); color: #ffffff; }
+    .num-yellow { background: var(--yellow); color: var(--ink); }
+    .num-tri {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--green) 55%, var(--yellow) 100%);
+      color: #ffffff;
+    }
+
+    .card-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .tag-blue { background: var(--blue-soft); color: var(--blue); border: 1.5px solid var(--blue-mid); }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green-mid); }
+    .tag-yellow { background: var(--yellow-soft); color: var(--yellow-ink); border: 1.5px solid var(--yellow-mid); }
+
+    .card-svg-wrap {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Subtle animated dashed guide lines */
+    .artboard {
+      animation: reelCycle 10s linear infinite;
+    }
+
+    @keyframes reelCycle {
+      0%, 100% { opacity: 1; }
+    }
+
+    .dash-flow {
+      stroke-dasharray: 8 8;
+      animation: dashMove 10s linear infinite;
+    }
+
+    .dash-flow-rev {
+      stroke-dasharray: 6 8;
+      animation: dashMoveRev 10s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -224; }
+    }
+
+    @keyframes dashMoveRev {
+      to { stroke-dashoffset: 196; }
+    }
+
+    /* Footer */
+    .board-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <div class="stage-viewport" id="stageViewport">
+      <!-- 1080 x 1350 Portrait Artboard -->
+      <div class="artboard" id="artboard">
+        <!-- Top Header -->
+        <header class="board-topbar">
+          <div class="topbar-left">
+            <span>@aisystemsflow</span>
+          </div>
+          <div class="topbar-center">Applied AI</div>
+          <div class="topbar-right">Mukhtiar Ahmed</div>
+        </header>
+
+        <!-- Title -->
+        <section class="board-hero">
+          <h1 class="board-title">
+            <span class="c-blue">Forward Proxy</span> vs
+            <span class="c-green">Reverse Proxy</span> vs
+            <span class="c-yellow">Load Balancer</span> vs
+            <span class="c-blue">API Gateway</span>
+          </h1>
+          <p class="board-subtitle">2D Minimalist Data Flow — Where Traffic Enters, Filters &amp; Routes</p>
+        </section>
+
+        <!-- 4 Data Flow Diagrams -->
+        <main class="flows-stack">
+          <!-- 1. FORWARD PROXY -->
+          <article class="flow-card" data-theme="blue" data-index="0">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-blue">01</span>
+                <h2 class="card-name">Forward Proxy</h2>
+              </div>
+              <span class="card-tag tag-blue">Protects &amp; Masks CLIENTS · Outbound</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" id="svg-forward" viewBox="0 0 940 156">
+                <!-- Left: Internal Clients -->
+                <g transform="translate(36, 18)">
+                  <rect x="0" y="0" width="136" height="52" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <rect x="16" y="15" width="24" height="16" rx="3" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <line x1="12" y1="35" x2="44" y2="35" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                  <text x="52" y="31" font-size="15" font-weight="700" fill="#0f294a">Client A</text>
+                </g>
+                <g transform="translate(36, 86)">
+                  <rect x="0" y="0" width="136" height="52" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <rect x="16" y="15" width="24" height="16" rx="3" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <line x1="12" y1="35" x2="44" y2="35" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                  <text x="52" y="31" font-size="15" font-weight="700" fill="#0f294a">Client B</text>
+                </g>
+
+                <!-- Flow Paths Left -> Center -->
+                <path id="fp-in-1" d="M172 44 C260 44, 290 78, 376 78" fill="none" stroke="#bfdbfe" stroke-width="4" class="dash-flow"/>
+                <path id="fp-in-2" d="M172 112 C260 112, 290 78, 376 78" fill="none" stroke="#bfdbfe" stroke-width="4" class="dash-flow"/>
+
+                <!-- Center: Forward Proxy Shield -->
+                <g id="fp-hub" transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#2563eb"/>
+                  <!-- Shield icon -->
+                  <path d="M94 16 L112 23 V37 C112 49 103 57 94 61 C85 57 76 49 76 37 V23 Z" fill="#fef08a"/>
+                  <path d="M88 38 L92 42 L101 32" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="94" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">FORWARD PROXY</text>
+                  <text x="94" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#bfdbfe">Hides Client IP · Filter</text>
+                </g>
+
+                <!-- Flow Path Center -> Right -->
+                <path id="fp-out-1" d="M564 78 L758 46" fill="none" stroke="#bbf7d0" stroke-width="4" class="dash-flow"/>
+                <path id="fp-out-2" d="M564 78 L758 110" fill="none" stroke="#fef08a" stroke-width="4" class="dash-flow"/>
+
+                <!-- Right: Internet / External Sites -->
+                <g transform="translate(758, 18)">
+                  <rect x="0" y="0" width="146" height="52" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.4"/>
+                  <circle cx="28" cy="26" r="11" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+                  <ellipse cx="28" cy="26" rx="5" ry="11" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+                  <line x1="17" y1="26" x2="39" y2="26" stroke="#16a34a" stroke-width="1.8"/>
+                  <text x="48" y="31" font-size="15" font-weight="700" fill="#0f294a">Web API</text>
+                </g>
+                <g transform="translate(758, 86)">
+                  <rect x="0" y="0" width="146" height="52" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2.4"/>
+                  <circle cx="28" cy="26" r="11" fill="none" stroke="#a16207" stroke-width="2.2"/>
+                  <ellipse cx="28" cy="26" rx="5" ry="11" fill="none" stroke="#a16207" stroke-width="1.8"/>
+                  <line x1="17" y1="26" x2="39" y2="26" stroke="#a16207" stroke-width="1.8"/>
+                  <text x="48" y="31" font-size="15" font-weight="700" fill="#0f294a">Internet</text>
+                </g>
+
+                <!-- Packet Layer -->
+                <g id="fp-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 2. REVERSE PROXY -->
+          <article class="flow-card" data-theme="green" data-index="1">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-green">02</span>
+                <h2 class="card-name">Reverse Proxy</h2>
+              </div>
+              <span class="card-tag tag-green">Protects &amp; Caches SERVERS · Inbound</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" id="svg-reverse" viewBox="0 0 940 156">
+                <!-- Left: Public Internet Users -->
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <circle cx="30" cy="24" r="7" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <path d="M18 42 C18 35, 42 35, 42 42" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                  <text x="54" y="35" font-size="15" font-weight="700" fill="#0f294a">Public Users</text>
+                </g>
+
+                <!-- Path Left -> Center -->
+                <path id="rp-in" d="M182 78 L376 78" fill="none" stroke="#bbf7d0" stroke-width="4" class="dash-flow"/>
+                <!-- Cache return path -->
+                <path id="rp-cache" d="M376 96 C290 116, 260 116, 182 96" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow-rev"/>
+                <rect x="234" y="124" width="90" height="22" rx="11" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+                <text x="279" y="139" text-anchor="middle" font-size="11" font-weight="800" fill="#a16207">CACHE HIT</text>
+
+                <!-- Center: Reverse Proxy -->
+                <g id="rp-hub" transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#16a34a"/>
+                  <!-- Lock / Shield icon -->
+                  <rect x="81" y="26" width="26" height="22" rx="5" fill="#fef08a"/>
+                  <path d="M87 26 V21 C87 16 101 16 101 21 V26" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="94" cy="37" r="3" fill="#16a34a"/>
+                  <text x="94" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">REVERSE PROXY</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#bbf7d0">SSL · Cache · Hide Origin</text>
+                </g>
+
+                <!-- Path Center -> Right -->
+                <path id="rp-out" d="M564 78 L758 78" fill="none" stroke="#bbf7d0" stroke-width="4" class="dash-flow"/>
+
+                <!-- Right: Origin Server -->
+                <g id="rp-origin" transform="translate(758, 36)">
+                  <rect x="0" y="0" width="146" height="84" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.4"/>
+                  <rect x="20" y="18" width="106" height="16" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+                  <circle cx="30" cy="26" r="3" fill="#16a34a"/>
+                  <rect x="20" y="42" width="106" height="16" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+                  <circle cx="30" cy="50" r="3" fill="#eab308"/>
+                  <text x="73" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0f294a">Origin Server</text>
+                </g>
+
+                <g id="rp-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 3. LOAD BALANCER -->
+          <article class="flow-card" data-theme="yellow" data-index="2">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-yellow">03</span>
+                <h2 class="card-name">Load Balancer</h2>
+              </div>
+              <span class="card-tag tag-yellow">Splits Traffic Evenly · Round Robin</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" id="svg-lb" viewBox="0 0 940 156">
+                <!-- Left: Traffic Burst -->
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="2.4"/>
+                  <circle cx="24" cy="23" r="4" fill="#2563eb"/>
+                  <circle cx="36" cy="37" r="4" fill="#16a34a"/>
+                  <circle cx="24" cy="37" r="4" fill="#eab308"/>
+                  <text x="50" y="35" font-size="15" font-weight="700" fill="#0f294a">High Traffic</text>
+                </g>
+
+                <!-- Path Left -> Center -->
+                <path id="lb-in" d="M182 78 L376 78" fill="none" stroke="#fef08a" stroke-width="4.5" class="dash-flow"/>
+
+                <!-- Center: Load Balancer -->
+                <g id="lb-hub" transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#eab308"/>
+                  <!-- Split arrows icon -->
+                  <path d="M68 38 H90 L108 24 M90 38 H114 M90 38 L108 52" fill="none" stroke="#0f294a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="114" cy="24" r="3.5" fill="#2563eb"/>
+                  <circle cx="118" cy="38" r="3.5" fill="#16a34a"/>
+                  <circle cx="114" cy="52" r="3.5" fill="#ffffff"/>
+                  <text x="94" y="79" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a">LOAD BALANCER</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#422006">Health Check · Scale</text>
+                </g>
+
+                <!-- Paths Center -> 3 Servers -->
+                <path id="lb-out-1" d="M564 78 C640 78, 670 26, 758 26" fill="none" stroke="#bfdbfe" stroke-width="3.5" class="dash-flow"/>
+                <path id="lb-out-2" d="M564 78 L758 78" fill="none" stroke="#bbf7d0" stroke-width="3.5" class="dash-flow"/>
+                <path id="lb-out-3" d="M564 78 C640 78, 670 130, 758 130" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow"/>
+
+                <!-- Right: 3 Backend Servers -->
+                <g id="lb-s1" transform="translate(758, 6)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="20" cy="20" r="5" fill="#2563eb"/>
+                  <text x="34" y="25" font-size="14" font-weight="700" fill="#0f294a">Server 01</text>
+                </g>
+                <g id="lb-s2" transform="translate(758, 58)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+                  <circle cx="20" cy="20" r="5" fill="#16a34a"/>
+                  <text x="34" y="25" font-size="14" font-weight="700" fill="#0f294a">Server 02</text>
+                </g>
+                <g id="lb-s3" transform="translate(758, 110)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#fefce8" stroke="#eab308" stroke-width="2.2"/>
+                  <circle cx="20" cy="20" r="5" fill="#eab308"/>
+                  <text x="34" y="25" font-size="14" font-weight="700" fill="#0f294a">Server 03</text>
+                </g>
+
+                <g id="lb-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 4. API GATEWAY -->
+          <article class="flow-card" data-theme="tri" data-index="3">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-tri">04</span>
+                <h2 class="card-name">API Gateway</h2>
+              </div>
+              <span class="card-tag tag-blue">Auth · Rate Limit · Smart Route</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" id="svg-gw" viewBox="0 0 940 156">
+                <!-- Left: Mobile & Web Apps -->
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <rect x="18" y="15" width="16" height="28" rx="4" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="26" cy="38" r="1.5" fill="#2563eb"/>
+                  <text x="44" y="35" font-size="15" font-weight="700" fill="#0f294a">Client Apps</text>
+                </g>
+
+                <!-- Path Left -> Center -->
+                <path id="gw-in" d="M182 78 L376 78" fill="none" stroke="#cbd5e1" stroke-width="4.5" class="dash-flow"/>
+
+                <!-- Center: API Gateway Hub -->
+                <g id="gw-hub" transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#0f294a"/>
+                  <!-- 3-color nodes inside gateway -->
+                  <circle cx="64" cy="32" r="8" fill="#2563eb"/>
+                  <circle cx="94" cy="32" r="8" fill="#16a34a"/>
+                  <circle cx="124" cy="32" r="8" fill="#eab308"/>
+                  <line x1="72" y1="32" x2="86" y2="32" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="102" y1="32" x2="116" y2="32" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="94" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">API GATEWAY</text>
+                  <text x="94" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#fef08a">JWT · Throttle · Route</text>
+                </g>
+
+                <!-- Paths Center -> Microservices -->
+                <path id="gw-out-1" d="M564 78 C640 78, 670 26, 758 26" fill="none" stroke="#bfdbfe" stroke-width="3.5" class="dash-flow"/>
+                <path id="gw-out-2" d="M564 78 L758 78" fill="none" stroke="#bbf7d0" stroke-width="3.5" class="dash-flow"/>
+                <path id="gw-out-3" d="M564 78 C640 78, 670 130, 758 130" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow"/>
+
+                <!-- Right: 3 Microservices -->
+                <g id="gw-m1" transform="translate(758, 6)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#2563eb">/auth</text>
+                  <text x="66" y="25" font-size="13" font-weight="700" fill="#0f294a">Service</text>
+                </g>
+                <g id="gw-m2" transform="translate(758, 58)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#16a34a">/pay</text>
+                  <text x="60" y="25" font-size="13" font-weight="700" fill="#0f294a">Service</text>
+                </g>
+                <g id="gw-m3" transform="translate(758, 110)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#fefce8" stroke="#eab308" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#a16207">/ai</text>
+                  <text x="52" y="25" font-size="13" font-weight="700" fill="#0f294a">Inference</text>
+                </g>
+
+                <g id="gw-packets"></g>
+              </svg>
+            </div>
+          </article>
+        </main>
+
+        <!-- Footer -->
+        <footer class="board-footer">
+          <div class="legend-row">
+            <span class="legend-item" style="color:#2563eb">
+              <span class="legend-dot" style="background:#2563eb"></span>Client / Auth Flow
+            </span>
+            <span class="legend-item" style="color:#16a34a">
+              <span class="legend-dot" style="background:#16a34a"></span>Server / Payment Flow
+            </span>
+            <span class="legend-item" style="color:#a16207">
+              <span class="legend-dot" style="background:#eab308"></span>Cache / Balance / AI Flow
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const artboard = document.getElementById('artboard');
+      const stageViewport = document.getElementById('stageViewport');
+
+      // Scale 1080x1350 artboard to fit viewport cleanly without cropping
+      function fitArtboard() {
+        const vw = stageViewport.clientWidth;
+        const vh = stageViewport.clientHeight;
+        const scale = Math.min(vw / 1080, vh / 1350, 1);
+        artboard.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', fitArtboard);
+      fitArtboard();
+
+      // Animation state (default: All 4 Loop, 1x Normal)
+      let elapsed = 0;
+      let lastTs = null;
+      let rafId = null;
+
+      // Helper to create SVG element
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      // Build packet pool for a given SVG container & path specs
+      function createPacket(container, color, label) {
+        const g = svgEl('g', { opacity: '0' });
+        const halo = svgEl('circle', { r: '12', fill: color, opacity: '0.22' });
+        const dot = svgEl('circle', { r: '6.5', fill: color, stroke: '#ffffff', 'stroke-width': '2' });
+        g.appendChild(halo);
+        g.appendChild(dot);
+        if (label) {
+          const pill = svgEl('rect', {
+            x: '-22', y: '-25', width: '44', height: '16', rx: '8',
+            fill: '#ffffff', stroke: color, 'stroke-width': '1.5'
+          });
+          const txt = svgEl('text', {
+            x: '0', y: '-14', 'text-anchor': 'middle',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '9.5', 'font-weight': '700', fill: color === '#eab308' ? '#a16207' : color
+          });
+          txt.textContent = label;
+          g.appendChild(pill);
+          g.appendChild(txt);
+        }
+        container.appendChild(g);
+        return g;
+      }
+
+      function moveAlongPath(el, pathEl, t) {
+        if (t <= 0 || t >= 1) {
+          el.setAttribute('opacity', '0');
+          return;
+        }
+        const len = pathEl.getTotalLength();
+        const pt = pathEl.getPointAtLength(t * len);
+        const fade = t < 0.08 ? t / 0.08 : (t > 0.92 ? (1 - t) / 0.08 : 1);
+        el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        el.setAttribute('opacity', fade.toFixed(2));
+      }
+
+      // 1. Forward Proxy packets
+      const fpLayer = document.getElementById('fp-packets');
+      const fpIn1 = document.getElementById('fp-in-1');
+      const fpIn2 = document.getElementById('fp-in-2');
+      const fpOut1 = document.getElementById('fp-out-1');
+      const fpOut2 = document.getElementById('fp-out-2');
+      const fpPackets = [
+        { el: createPacket(fpLayer, '#2563eb', 'REQ'), path: fpIn1, offset: 0.0 },
+        { el: createPacket(fpLayer, '#2563eb', 'REQ'), path: fpIn2, offset: 0.5 },
+        { el: createPacket(fpLayer, '#16a34a', 'MASK'), path: fpOut1, offset: 0.35 },
+        { el: createPacket(fpLayer, '#eab308', 'MASK'), path: fpOut2, offset: 0.85 }
+      ];
+
+      // 2. Reverse Proxy packets
+      const rpLayer = document.getElementById('rp-packets');
+      const rpIn = document.getElementById('rp-in');
+      const rpOut = document.getElementById('rp-out');
+      const rpCache = document.getElementById('rp-cache');
+      const rpPackets = [
+        { el: createPacket(rpLayer, '#2563eb', 'GET'), path: rpIn, offset: 0.0 },
+        { el: createPacket(rpLayer, '#16a34a', 'PASS'), path: rpOut, offset: 0.35 },
+        { el: createPacket(rpLayer, '#eab308', 'HIT'), path: rpCache, offset: 0.65 },
+        { el: createPacket(rpLayer, '#2563eb', 'GET'), path: rpIn, offset: 0.5 }
+      ];
+
+      // 3. Load Balancer packets (Round Robin 1 -> 2 -> 3)
+      const lbLayer = document.getElementById('lb-packets');
+      const lbIn = document.getElementById('lb-in');
+      const lbOut1 = document.getElementById('lb-out-1');
+      const lbOut2 = document.getElementById('lb-out-2');
+      const lbOut3 = document.getElementById('lb-out-3');
+      const lbPackets = [
+        { el: createPacket(lbLayer, '#2563eb', '#1'), path: lbIn, offset: 0.0 },
+        { el: createPacket(lbLayer, '#16a34a', '#2'), path: lbIn, offset: 0.33 },
+        { el: createPacket(lbLayer, '#eab308', '#3'), path: lbIn, offset: 0.66 },
+        { el: createPacket(lbLayer, '#2563eb', '#1'), path: lbOut1, offset: 0.32 },
+        { el: createPacket(lbLayer, '#16a34a', '#2'), path: lbOut2, offset: 0.65 },
+        { el: createPacket(lbLayer, '#eab308', '#3'), path: lbOut3, offset: 0.98 }
+      ];
+
+      // 4. API Gateway packets (Color-coded smart routing)
+      const gwLayer = document.getElementById('gw-packets');
+      const gwIn = document.getElementById('gw-in');
+      const gwOut1 = document.getElementById('gw-out-1');
+      const gwOut2 = document.getElementById('gw-out-2');
+      const gwOut3 = document.getElementById('gw-out-3');
+      const gwPackets = [
+        { el: createPacket(gwLayer, '#2563eb', '/auth'), path: gwIn, offset: 0.0 },
+        { el: createPacket(gwLayer, '#16a34a', '/pay'), path: gwIn, offset: 0.33 },
+        { el: createPacket(gwLayer, '#eab308', '/ai'), path: gwIn, offset: 0.66 },
+        { el: createPacket(gwLayer, '#2563eb', '/auth'), path: gwOut1, offset: 0.32 },
+        { el: createPacket(gwLayer, '#16a34a', '/pay'), path: gwOut2, offset: 0.65 },
+        { el: createPacket(gwLayer, '#eab308', '/ai'), path: gwOut3, offset: 0.98 }
+      ];
+
+      const allGroups = [fpPackets, rpPackets, lbPackets, gwPackets];
+
+      const LOOP_SECONDS = 10;
+
+      function tick(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        elapsed += dt;
+
+        // 10-second full seamless loop (4 waves of 2.5s each)
+        const loopPos = (elapsed % LOOP_SECONDS) / LOOP_SECONDS;
+        const waveCycle = (loopPos * 4) % 1;
+        allGroups.forEach((group) => {
+          group.forEach((p) => {
+            const t = (waveCycle + p.offset) % 1;
+            moveAlongPath(p.el, p.path, t);
+          });
+        });
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

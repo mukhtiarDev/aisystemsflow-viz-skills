@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharding vs Replication vs Partitioning vs Caching — @aisystemsflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-studio: #ffffff;
+      --bg-board: #ffffff;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-mid: #bfdbfe;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-mid: #bbf7d0;
+      --yellow: #eab308;
+      --yellow-ink: #a16207;
+      --yellow-soft: #fefce8;
+      --yellow-mid: #fef08a;
+      --ink: #0f294a;
+      --muted: #526681;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-studio);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .studio-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .stage-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Exact 4:5 Portrait Artboard (1080 x 1350) */
+    .artboard {
+      width: 1080px;
+      height: 1350px;
+      background: var(--bg-board);
+      position: relative;
+      transform-origin: center center;
+      box-shadow: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 46px 26px;
+      flex-shrink: 0;
+      animation: reelCycle 10s linear infinite;
+    }
+
+    @keyframes reelCycle {
+      0%, 100% { opacity: 1; }
+    }
+
+    /* Top Header: Left (@aisystemsflow) | Center (Applied AI) | Right (Mukhtiar Ahmed) */
+    .board-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .topbar-left {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+
+    .topbar-center {
+      justify-self: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 2px solid var(--green-mid);
+      padding: 6px 20px;
+      border-radius: 999px;
+    }
+
+    .topbar-right {
+      justify-self: end;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--yellow-ink);
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow-mid);
+      padding: 6px 16px;
+      border-radius: 10px;
+    }
+
+    /* Hero Title */
+    .board-hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .board-title {
+      font-size: 35px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .board-title .c-blue { color: var(--blue); }
+    .board-title .c-green { color: var(--green); }
+    .board-title .c-yellow { color: var(--yellow-ink); }
+
+    .board-subtitle {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* 4 Stacked Data Flow Cards */
+    .flows-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flow-card {
+      flex: 1;
+      background: #ffffff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 24px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .flow-card[data-theme="blue"] { border-color: var(--blue-mid); }
+    .flow-card[data-theme="green"] { border-color: var(--green-mid); }
+    .flow-card[data-theme="yellow"] { border-color: var(--yellow-mid); }
+    .flow-card[data-theme="tri"] { border-color: #cbd5e1; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .num-blue { background: var(--blue); color: #ffffff; }
+    .num-green { background: var(--green); color: #ffffff; }
+    .num-yellow { background: var(--yellow); color: var(--ink); }
+    .num-tri {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--green) 55%, var(--yellow) 100%);
+      color: #ffffff;
+    }
+
+    .card-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .tag-blue { background: var(--blue-soft); color: var(--blue); border: 1.5px solid var(--blue-mid); }
+    .tag-green { background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green-mid); }
+    .tag-yellow { background: var(--yellow-soft); color: var(--yellow-ink); border: 1.5px solid var(--yellow-mid); }
+
+    .card-svg-wrap {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .dash-flow {
+      stroke-dasharray: 8 8;
+      animation: dashMove 10s linear infinite;
+    }
+
+    .dash-flow-rev {
+      stroke-dasharray: 6 8;
+      animation: dashMoveRev 10s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -224; }
+    }
+
+    @keyframes dashMoveRev {
+      to { stroke-dashoffset: 196; }
+    }
+
+    /* Footer */
+    .board-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <div class="stage-viewport" id="stageViewport">
+      <div class="artboard" id="artboard">
+        <!-- Top Header -->
+        <header class="board-topbar">
+          <div class="topbar-left">
+            <span>@aisystemsflow</span>
+          </div>
+          <div class="topbar-center">Applied AI</div>
+          <div class="topbar-right">Mukhtiar Ahmed</div>
+        </header>
+
+        <!-- Title -->
+        <section class="board-hero">
+          <h1 class="board-title">
+            <span class="c-blue">Sharding</span> vs
+            <span class="c-green">Replication</span> vs
+            <span class="c-yellow">Partitioning</span> vs
+            <span class="c-blue">Caching</span>
+          </h1>
+          <p class="board-subtitle">2D Minimalist Data Flow — How Databases Scale Reads, Writes &amp; Storage</p>
+        </section>
+
+        <!-- 4 Data Flow Diagrams -->
+        <main class="flows-stack">
+          <!-- 1. SHARDING -->
+          <article class="flow-card" data-theme="blue">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-blue">01</span>
+                <h2 class="card-name">Sharding</h2>
+              </div>
+              <span class="card-tag tag-blue">Splits Rows Across MULTIPLE Servers</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" viewBox="0 0 940 156">
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <rect x="18" y="18" width="22" height="24" rx="4" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <line x1="23" y1="26" x2="35" y2="26" stroke="#2563eb" stroke-width="2"/>
+                  <line x1="23" y1="33" x2="35" y2="33" stroke="#2563eb" stroke-width="2"/>
+                  <text x="50" y="35" font-size="15" font-weight="700" fill="#0f294a">App Writes</text>
+                </g>
+
+                <path id="sh-in" d="M182 78 L376 78" fill="none" stroke="#bfdbfe" stroke-width="4.5" class="dash-flow"/>
+
+                <g transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#2563eb"/>
+                  <circle cx="72" cy="36" r="8" fill="#fef08a"/>
+                  <circle cx="94" cy="36" r="8" fill="#ffffff"/>
+                  <circle cx="116" cy="36" r="8" fill="#bbf7d0"/>
+                  <text x="94" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">SHARD ROUTER</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#bfdbfe">Hash(Key) -&gt; Node</text>
+                </g>
+
+                <path id="sh-out-1" d="M564 78 C640 78, 670 26, 758 26" fill="none" stroke="#bfdbfe" stroke-width="3.5" class="dash-flow"/>
+                <path id="sh-out-2" d="M564 78 L758 78" fill="none" stroke="#bbf7d0" stroke-width="3.5" class="dash-flow"/>
+                <path id="sh-out-3" d="M564 78 C640 78, 670 130, 758 130" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow"/>
+
+                <g transform="translate(758, 6)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#2563eb">DB 1</text>
+                  <text x="58" y="25" font-size="13" font-weight="700" fill="#0f294a">IDs 1-100</text>
+                </g>
+                <g transform="translate(758, 58)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#16a34a">DB 2</text>
+                  <text x="58" y="25" font-size="13" font-weight="700" fill="#0f294a">IDs 101-200</text>
+                </g>
+                <g transform="translate(758, 110)">
+                  <rect x="0" y="0" width="146" height="40" rx="11" fill="#fefce8" stroke="#eab308" stroke-width="2.2"/>
+                  <text x="16" y="25" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#a16207">DB 3</text>
+                  <text x="58" y="25" font-size="13" font-weight="700" fill="#0f294a">IDs 201-300</text>
+                </g>
+
+                <g id="sh-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 2. REPLICATION -->
+          <article class="flow-card" data-theme="green">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-green">02</span>
+                <h2 class="card-name">Replication</h2>
+              </div>
+              <span class="card-tag tag-green">Copies Full Data · High Availability</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" viewBox="0 0 940 156">
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <circle cx="28" cy="30" r="8" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <path d="M28 22 V38 M20 30 H36" stroke="#2563eb" stroke-width="2"/>
+                  <text x="48" y="35" font-size="15" font-weight="700" fill="#0f294a">Client Write</text>
+                </g>
+
+                <path id="rp-in" d="M182 78 L376 78" fill="none" stroke="#bfdbfe" stroke-width="4.5" class="dash-flow"/>
+
+                <g transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#16a34a"/>
+                  <rect x="78" y="20" width="32" height="28" rx="6" fill="#fef08a"/>
+                  <line x1="85" y1="30" x2="103" y2="30" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+                  <line x1="85" y1="38" x2="99" y2="38" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/>
+                  <text x="94" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">PRIMARY DB</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#bbf7d0">Accepts Writes · Syncs</text>
+                </g>
+
+                <path id="rp-out-1" d="M564 78 L758 46" fill="none" stroke="#bbf7d0" stroke-width="4" class="dash-flow"/>
+                <path id="rp-out-2" d="M564 78 L758 110" fill="none" stroke="#fef08a" stroke-width="4" class="dash-flow"/>
+
+                <g transform="translate(758, 18)">
+                  <rect x="0" y="0" width="146" height="52" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.4"/>
+                  <circle cx="24" cy="26" r="6" fill="#16a34a"/>
+                  <text x="40" y="31" font-size="15" font-weight="700" fill="#0f294a">Replica 01</text>
+                </g>
+                <g transform="translate(758, 86)">
+                  <rect x="0" y="0" width="146" height="52" rx="14" fill="#fefce8" stroke="#eab308" stroke-width="2.4"/>
+                  <circle cx="24" cy="26" r="6" fill="#eab308"/>
+                  <text x="40" y="31" font-size="15" font-weight="700" fill="#0f294a">Replica 02</text>
+                </g>
+
+                <g id="rp-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 3. PARTITIONING -->
+          <article class="flow-card" data-theme="yellow">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-yellow">03</span>
+                <h2 class="card-name">Partitioning</h2>
+              </div>
+              <span class="card-tag tag-yellow">Splits Table Inside ONE Database</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" viewBox="0 0 940 156">
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#fefce8" stroke="#eab308" stroke-width="2.4"/>
+                  <rect x="16" y="17" width="22" height="26" rx="4" fill="none" stroke="#a16207" stroke-width="2"/>
+                  <line x1="16" y1="26" x2="38" y2="26" stroke="#a16207" stroke-width="1.8"/>
+                  <line x1="16" y1="34" x2="38" y2="34" stroke="#a16207" stroke-width="1.8"/>
+                  <text x="46" y="35" font-size="15" font-weight="700" fill="#0f294a">Large Table</text>
+                </g>
+
+                <path id="pt-in" d="M182 78 L376 78" fill="none" stroke="#fef08a" stroke-width="4.5" class="dash-flow"/>
+
+                <g transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#eab308"/>
+                  <rect x="70" y="22" width="48" height="26" rx="6" fill="#0f294a"/>
+                  <line x1="86" y1="22" x2="86" y2="48" stroke="#eab308" stroke-width="2.5"/>
+                  <line x1="102" y1="22" x2="102" y2="48" stroke="#eab308" stroke-width="2.5"/>
+                  <text x="94" y="79" text-anchor="middle" font-size="16" font-weight="800" fill="#0f294a">PARTITIONER</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#422006">Split by Date / Range</text>
+                </g>
+
+                <path id="pt-out-1" d="M564 78 C640 78, 670 34, 746 34" fill="none" stroke="#bfdbfe" stroke-width="3.5" class="dash-flow"/>
+                <path id="pt-out-2" d="M564 78 L746 78" fill="none" stroke="#bbf7d0" stroke-width="3.5" class="dash-flow"/>
+                <path id="pt-out-3" d="M564 78 C640 78, 670 122, 746 122" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow"/>
+
+                <!-- Single DB outer container -->
+                <g transform="translate(734, 2)">
+                  <rect x="0" y="0" width="176" height="152" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+                  <rect x="12" y="14" width="152" height="36" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                  <text x="88" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Part 2024</text>
+                  <rect x="12" y="58" width="152" height="36" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                  <text x="88" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Part 2025</text>
+                  <rect x="12" y="102" width="152" height="36" rx="9" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+                  <text x="88" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0f294a">Part 2026</text>
+                </g>
+
+                <g id="pt-packets"></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- 4. CACHING -->
+          <article class="flow-card" data-theme="tri">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num num-tri">04</span>
+                <h2 class="card-name">Caching</h2>
+              </div>
+              <span class="card-tag tag-blue">Fast RAM Hit · Skip Slow Disk</span>
+            </div>
+            <div class="card-svg-wrap">
+              <svg class="flow-svg" viewBox="0 0 940 156">
+                <g transform="translate(36, 48)">
+                  <rect x="0" y="0" width="146" height="60" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+                  <circle cx="28" cy="30" r="8" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                  <path d="M34 36 L40 42" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                  <text x="50" y="35" font-size="15" font-weight="700" fill="#0f294a">App Read</text>
+                </g>
+
+                <path id="ca-in" d="M182 78 L376 78" fill="none" stroke="#bfdbfe" stroke-width="4.5" class="dash-flow"/>
+                <path id="ca-hit" d="M376 96 C290 116, 260 116, 182 96" fill="none" stroke="#fef08a" stroke-width="3.5" class="dash-flow-rev"/>
+                <rect x="234" y="124" width="90" height="22" rx="11" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+                <text x="279" y="139" text-anchor="middle" font-size="11" font-weight="800" fill="#a16207">RAM HIT</text>
+
+                <g transform="translate(376, 22)">
+                  <rect x="0" y="0" width="188" height="112" rx="22" fill="#0f294a"/>
+                  <polygon points="96,18 82,36 93,36 89,52 106,33 95,33" fill="#eab308"/>
+                  <text x="94" y="78" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">MEMORY CACHE</text>
+                  <text x="94" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#bbf7d0">Sub-ms · Redis / Mem</text>
+                </g>
+
+                <path id="ca-miss" d="M564 78 L758 78" fill="none" stroke="#bbf7d0" stroke-width="4" class="dash-flow"/>
+
+                <g transform="translate(758, 36)">
+                  <rect x="0" y="0" width="146" height="84" rx="18" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.4"/>
+                  <rect x="20" y="18" width="106" height="16" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+                  <circle cx="30" cy="26" r="3" fill="#16a34a"/>
+                  <rect x="20" y="42" width="106" height="16" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+                  <circle cx="30" cy="50" r="3" fill="#eab308"/>
+                  <text x="73" y="75" text-anchor="middle" font-size="13" font-weight="800" fill="#0f294a">Main DB (Disk)</text>
+                </g>
+
+                <g id="ca-packets"></g>
+              </svg>
+            </div>
+          </article>
+        </main>
+
+        <!-- Footer -->
+        <footer class="board-footer">
+          <div class="legend-row">
+            <span class="legend-item" style="color:#2563eb">
+              <span class="legend-dot" style="background:#2563eb"></span>Write / Request
+            </span>
+            <span class="legend-item" style="color:#16a34a">
+              <span class="legend-dot" style="background:#16a34a"></span>Sync / Miss / Node 2
+            </span>
+            <span class="legend-item" style="color:#a16207">
+              <span class="legend-dot" style="background:#eab308"></span>Fast Hit / Async / Node 3
+            </span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const artboard = document.getElementById('artboard');
+      const stageViewport = document.getElementById('stageViewport');
+
+      function fitArtboard() {
+        const vw = stageViewport.clientWidth;
+        const vh = stageViewport.clientHeight;
+        const scale = Math.min(vw / 1080, vh / 1350, 1);
+        artboard.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', fitArtboard);
+      fitArtboard();
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function createPacket(container, color, label) {
+        const g = svgEl('g', { opacity: '0' });
+        const halo = svgEl('circle', { r: '12', fill: color, opacity: '0.22' });
+        const dot = svgEl('circle', { r: '6.5', fill: color, stroke: '#ffffff', 'stroke-width': '2' });
+        g.appendChild(halo);
+        g.appendChild(dot);
+        if (label) {
+          const pill = svgEl('rect', {
+            x: '-22', y: '-25', width: '44', height: '16', rx: '8',
+            fill: '#ffffff', stroke: color, 'stroke-width': '1.5'
+          });
+          const txt = svgEl('text', {
+            x: '0', y: '-14', 'text-anchor': 'middle',
+            'font-family': 'JetBrains Mono, monospace',
+            'font-size': '9.5', 'font-weight': '700', fill: color === '#eab308' ? '#a16207' : color
+          });
+          txt.textContent = label;
+          g.appendChild(pill);
+          g.appendChild(txt);
+        }
+        container.appendChild(g);
+        return g;
+      }
+
+      function moveAlongPath(el, pathEl, t) {
+        if (t <= 0 || t >= 1) {
+          el.setAttribute('opacity', '0');
+          return;
+        }
+        const len = pathEl.getTotalLength();
+        const pt = pathEl.getPointAtLength(t * len);
+        const fade = t < 0.08 ? t / 0.08 : (t > 0.92 ? (1 - t) / 0.08 : 1);
+        el.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        el.setAttribute('opacity', fade.toFixed(2));
+      }
+
+      // 1. Sharding
+      const shLayer = document.getElementById('sh-packets');
+      const shPackets = [
+        { el: createPacket(shLayer, '#2563eb', 'ID:12'), path: document.getElementById('sh-in'), offset: 0.0 },
+        { el: createPacket(shLayer, '#16a34a', 'ID:145'), path: document.getElementById('sh-in'), offset: 0.33 },
+        { el: createPacket(shLayer, '#eab308', 'ID:280'), path: document.getElementById('sh-in'), offset: 0.66 },
+        { el: createPacket(shLayer, '#2563eb', 'ID:12'), path: document.getElementById('sh-out-1'), offset: 0.32 },
+        { el: createPacket(shLayer, '#16a34a', 'ID:145'), path: document.getElementById('sh-out-2'), offset: 0.65 },
+        { el: createPacket(shLayer, '#eab308', 'ID:280'), path: document.getElementById('sh-out-3'), offset: 0.98 }
+      ];
+
+      // 2. Replication
+      const rpLayer = document.getElementById('rp-packets');
+      const rpPackets = [
+        { el: createPacket(rpLayer, '#2563eb', 'WRITE'), path: document.getElementById('rp-in'), offset: 0.0 },
+        { el: createPacket(rpLayer, '#2563eb', 'WRITE'), path: document.getElementById('rp-in'), offset: 0.5 },
+        { el: createPacket(rpLayer, '#16a34a', 'SYNC'), path: document.getElementById('rp-out-1'), offset: 0.35 },
+        { el: createPacket(rpLayer, '#eab308', 'ASYNC'), path: document.getElementById('rp-out-2'), offset: 0.85 }
+      ];
+
+      // 3. Partitioning
+      const ptLayer = document.getElementById('pt-packets');
+      const ptPackets = [
+        { el: createPacket(ptLayer, '#2563eb', '2024'), path: document.getElementById('pt-in'), offset: 0.0 },
+        { el: createPacket(ptLayer, '#16a34a', '2025'), path: document.getElementById('pt-in'), offset: 0.33 },
+        { el: createPacket(ptLayer, '#eab308', '2026'), path: document.getElementById('pt-in'), offset: 0.66 },
+        { el: createPacket(ptLayer, '#2563eb', '2024'), path: document.getElementById('pt-out-1'), offset: 0.32 },
+        { el: createPacket(ptLayer, '#16a34a', '2025'), path: document.getElementById('pt-out-2'), offset: 0.65 },
+        { el: createPacket(ptLayer, '#eab308', '2026'), path: document.getElementById('pt-out-3'), offset: 0.98 }
+      ];
+
+      // 4. Caching
+      const caLayer = document.getElementById('ca-packets');
+      const caPackets = [
+        { el: createPacket(caLayer, '#2563eb', 'GET'), path: document.getElementById('ca-in'), offset: 0.0 },
+        { el: createPacket(caLayer, '#2563eb', 'GET'), path: document.getElementById('ca-in'), offset: 0.5 },
+        { el: createPacket(caLayer, '#eab308', 'HIT'), path: document.getElementById('ca-hit'), offset: 0.35 },
+        { el: createPacket(caLayer, '#16a34a', 'MISS'), path: document.getElementById('ca-miss'), offset: 0.75 }
+      ];
+
+      const allGroups = [shPackets, rpPackets, ptPackets, caPackets];
+      const LOOP_SECONDS = 10;
+      let elapsed = 0;
+      let lastTs = null;
+      let rafId = null;
+
+      function tick(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = (ts - lastTs) / 1000;
+        lastTs = ts;
+        elapsed += dt;
+
+        const loopPos = (elapsed % LOOP_SECONDS) / LOOP_SECONDS;
+        const waveCycle = (loopPos * 4) % 1;
+        allGroups.forEach((group) => {
+          group.forEach((p) => {
+            const t = (waveCycle + p.offset) % 1;
+            moveAlongPath(p.el, p.path, t);
+          });
+        });
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

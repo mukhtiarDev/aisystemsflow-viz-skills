@@ -3,9 +3,9 @@ name: asf-gif-linkedin-insta-yt
 description: Generates 1080x1350 (4:5 portrait) 2D minimalist animated HTML/CSS/JS data-flow comparison reels for @aisystemsflow (LinkedIn, YouTube Shorts, Instagram). Use whenever the user types "asf-gif-linkedin-insta-yt/" or asks for a "diff among", "diff between", "X vs Y", "data flow", "GIF animation", or "flow maker" visual reel.
 ---
 
-# asf-gif-linkedin-insta-yt (asf is @aisystemsflow - my insta/yt/tiktok page/channel for ai engineering related content)
+# asf-gif-linkedin-insta-yt 
 
-Create clean, uncropped 1080x1350 (4:5 portrait) 2D minimalist animated data-flow comparison HTML files ready for screen recording or HTML-to-MP4 conversion.
+Create clean, uncropped 1080x1350 (4:5 portrait) 2D minimalist animated data-flow comparison HTML files ready for screen recording or HTML-to-MP4 conversion. (asf is @aisystemsflow - my insta/yt/tiktok page/channel for ai engineering related content)
 
 ## When to Use
 

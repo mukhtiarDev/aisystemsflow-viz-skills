@@ -1,6 +1,9 @@
 Reusable agent skill (`asf-gif-linkedin-insta-yt`) for generating 1080×1350 (4:5 portrait) 2D minimalist animated HTML/CSS/JS data-flow comparisons for LinkedIn, YouTube Shorts, and Instagram Reels.
 Usage
 
+- asf is @aisystemsflow - my insta/yt/tiktok page/channel for ai engineering related content)
+
+
 Type in any agentic chat with this skill enabled:
 `asf-gif-linkedin-insta-yt/ TOPIC: Sharding + Replication + Partitioning + Caching`
 When you type asf-gif-linkedin-insta-yt/ and hit Enter, it asks these 4 questions:

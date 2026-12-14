@@ -5,8 +5,7 @@ description: Generates 1080x1350 (4:5 portrait) 2D minimalist animated HTML/CSS/
 
 # asf-gif-linkedin-insta-yt 
 
-Create clean, uncropped 1080x1350 (4:5 portrait) 2D minimalist animated data-flow comparison HTML files ready for screen recording or HTML-to-MP4 conversion. (asf is @aisystemsflow - my insta/yt/tiktok page/channel for ai engineering related content)
-
+Create clean, uncropped 1080x1350 (4:5 portrait) 2D minimalist animated data-flow comparison HTML files ready for screen recording or HTML-to-MP4 conversion. 
 ## When to Use
 
 - The user types `asf-gif-linkedin-insta-yt/` (with or without a topic).
